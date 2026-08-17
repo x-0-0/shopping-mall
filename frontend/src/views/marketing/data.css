@@ -1,0 +1,154 @@
+.marketing-data {
+  padding: 20px;
+}
+
+.search-form {
+  margin-bottom: 20px;
+}
+
+.stat-row {
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  .stat-content {
+    display: flex;
+    align-items: center;
+
+    .stat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #fff;
+      margin-right: 16px;
+
+      &.stat-icon-blue {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      &.stat-icon-purple {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+
+      &.stat-icon-green {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      }
+
+      &.stat-icon-orange {
+        background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+      }
+    }
+
+    .stat-info {
+      flex: 1;
+
+      .stat-value {
+        font-size: 28px;
+        font-weight: bold;
+        color: #303133;
+        margin-bottom: 4px;
+      }
+
+      .stat-label {
+        font-size: 14px;
+        color: #909399;
+        margin-bottom: 4px;
+      }
+
+      .stat-change {
+        font-size: 12px;
+
+        &.increase {
+          color: #67c23a;
+        }
+
+        &.decrease {
+          color: #f56c6c;
+        }
+      }
+    }
+  }
+}
+
+.chart-row {
+  margin-bottom: 20px;
+}
+
+.chart-card {
+  .chart-title {
+    margin: 0 0 20px 0;
+    font-size: 16px;
+    color: #303133;
+  }
+
+  .chart-container {
+    .pie-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      .pie-item {
+        display: flex;
+        align-items: center;
+
+        .pie-color {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          margin-right: 10px;
+        }
+
+        .pie-name {
+          flex: 1;
+          font-size: 14px;
+          color: #303133;
+        }
+
+        .pie-value {
+          font-size: 14px;
+          font-weight: bold;
+          color: #303133;
+          margin-right: 5px;
+        }
+
+        .pie-percent {
+          font-size: 12px;
+          color: #909399;
+        }
+      }
+    }
+  }
+}
+
+.table-card {
+  .chart-title {
+    margin: 0 0 20px 0;
+    font-size: 16px;
+    color: #303133;
+  }
+
+  .amount-text {
+    color: #f56c6c;
+    font-weight: bold;
+  }
+
+  .profit-positive {
+    color: #67c23a;
+    font-weight: bold;
+  }
+
+  .profit-negative {
+    color: #f56c6c;
+    font-weight: bold;
+  }
+}
+
+.pagination-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}

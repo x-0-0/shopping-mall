@@ -1,0 +1,94 @@
+.finance-report {
+  padding: 20px;
+}
+
+.search-form {
+  margin-bottom: 20px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.stat-card {
+  .stat-content {
+    display: flex;
+    align-items: center;
+  }
+
+  .stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-right: 20px;
+
+    &.icon-blue {
+      background-color: #ecf5ff;
+      color: #409eff;
+    }
+
+    &.icon-green {
+      background-color: #f0f9eb;
+      color: #67c23a;
+    }
+
+    &.icon-orange {
+      background-color: #fdf6ec;
+      color: #e6a23c;
+    }
+
+    &.icon-red {
+      background-color: #fef0f0;
+      color: #f56c6c;
+    }
+  }
+
+  .stat-info {
+    flex: 1;
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: #303133;
+      margin: 0;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: #909399;
+      margin: 4px 0;
+    }
+
+    .stat-change {
+      font-size: 12px;
+      margin: 0;
+
+      &.increase {
+        color: #67c23a;
+      }
+
+      &.decrease {
+        color: #f56c6c;
+      }
+    }
+  }
+}
+
+.chart-container {
+  width: 100%;
+  height: 380px;
+}
+
+.pagination-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}

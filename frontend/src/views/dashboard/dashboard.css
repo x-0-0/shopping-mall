@@ -1,0 +1,163 @@
+.dashboard-container {
+  padding: 20px;
+}
+
+.stat-card {
+  margin-bottom: 20px;
+}
+
+.stat-card .stat-content {
+  display: flex;
+  align-items: center;
+}
+
+.stat-card .stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff;
+  margin-right: 20px;
+}
+
+.stat-card .stat-icon.icon-blue {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.stat-card .stat-icon.icon-green {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.stat-card .stat-icon.icon-orange {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.stat-card .stat-icon.icon-purple {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.stat-card .stat-icon.icon-red {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+}
+
+.stat-card .stat-info .stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #303133;
+  margin-bottom: 4px;
+}
+
+.stat-card .stat-info .stat-label {
+  font-size: 14px;
+  color: #606266;
+  margin-bottom: 4px;
+}
+
+.stat-card .stat-info .stat-change {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.stat-card .stat-info .stat-change.increase {
+  color: #67c23a;
+}
+
+.stat-card .stat-info .stat-change.decrease {
+  color: #f56c6c;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.todo-list {
+  padding: 10px 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item .todo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+  margin-right: 15px;
+}
+
+.todo-item .todo-info {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.todo-item .todo-info .todo-title {
+  font-size: 14px;
+  color: #303133;
+}
+
+.todo-item .todo-info .todo-count {
+  font-size: 16px;
+  font-weight: bold;
+  color: #f56c6c;
+}
+
+.rank-badge {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.rank-badge.rank-1 {
+  background-color: #ffd700;
+  color: #fff;
+}
+
+.rank-badge.rank-2 {
+  background-color: #c0c0c0;
+  color: #fff;
+}
+
+.rank-badge.rank-3 {
+  background-color: #cd7f32;
+  color: #fff;
+}
+
+.rank-badge:not(.rank-1):not(.rank-2):not(.rank-3) {
+  background-color: #f5f5f5;
+  color: #909399;
+}
+
+.chart-container {
+  height: 320px;
+  position: relative;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}

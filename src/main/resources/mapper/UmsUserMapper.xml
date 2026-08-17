@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.UmsUserMapper">
+
+    <resultMap id="UserListVOMap" type="com.ecommerce.vo.UserListVO">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="phone" property="phone"/>
+        <result column="email" property="email"/>
+        <result column="avatar" property="avatar"/>
+        <result column="nickname" property="nickname"/>
+        <result column="gender" property="gender"/>
+        <result column="birthday" property="birthday"/>
+        <result column="member_level_id" property="memberLevelId"/>
+        <result column="member_level_name" property="memberLevelName"/>
+        <result column="points" property="points"/>
+        <result column="growth" property="growth"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="order_count" property="orderCount"/>
+        <result column="total_amount" property="totalAmount"/>
+    </resultMap>
+
+    <resultMap id="UserStatsVOMap" type="com.ecommerce.vo.UserStatsVO">
+        <result column="total_users" property="totalUsers"/>
+        <result column="today_new_users" property="todayNewUsers"/>
+        <result column="week_new_users" property="weekNewUsers"/>
+        <result column="month_new_users" property="monthNewUsers"/>
+        <result column="active_users" property="activeUsers"/>
+        <result column="disabled_users" property="disabledUsers"/>
+        <result column="male_users" property="maleUsers"/>
+        <result column="female_users" property="femaleUsers"/>
+    </resultMap>
+
+    <select id="selectUserList" resultMap="UserListVOMap">
+        SELECT
+            u.id,
+            u.username,
+            u.phone,
+            u.email,
+            u.avatar,
+            u.nickname,
+            u.gender,
+            u.birthday,
+            u.member_level_id,
+            ml.name AS member_level_name,
+            u.points,
+            u.growth,
+            u.status,
+            u.create_time,
+            u.update_time,
+            COUNT(o.id) AS order_count,
+            COALESCE(SUM(o.pay_amount), 0) AS total_amount
+        FROM ums_user u
+        LEFT JOIN ums_member_level ml ON u.member_level_id = ml.id AND ml.deleted = 0
+        LEFT JOIN oms_order o ON u.id = o.user_id AND o.deleted = 0
+        <where>
+            u.deleted = 0
+            <if test="query.keyword != null and query.keyword != ''">
+                AND (u.username LIKE CONCAT('%', #{query.keyword}, '%')
+                     OR u.phone LIKE CONCAT('%', #{query.keyword}, '%')
+                     OR u.email LIKE CONCAT('%', #{query.keyword}, '%')
+                     OR u.nickname LIKE CONCAT('%', #{query.keyword}, '%'))
+            </if>
+            <if test="query.status != null">
+                AND u.status = #{query.status}
+            </if>
+            <if test="query.memberLevelId != null">
+                AND u.member_level_id = #{query.memberLevelId}
+            </if>
+            <if test="query.gender != null">
+                AND u.gender = #{query.gender}
+            </if>
+            <if test="query.minPoints != null">
+                AND u.points &gt;= #{query.minPoints}
+            </if>
+            <if test="query.maxPoints != null">
+                AND u.points &lt;= #{query.maxPoints}
+            </if>
+        </where>
+        GROUP BY u.id
+        ORDER BY u.create_time DESC
+    </select>
+
+    <select id="selectUserStats" resultMap="UserStatsVOMap">
+        SELECT
+            COUNT(*) AS total_users,
+            COUNT(CASE WHEN DATE(create_time) = CURDATE() THEN 1 END) AS today_new_users,
+            COUNT(CASE WHEN YEARWEEK(create_time) = YEARWEEK(CURDATE()) THEN 1 END) AS week_new_users,
+            COUNT(CASE WHEN MONTH(create_time) = MONTH(CURDATE()) AND YEAR(create_time) = YEAR(CURDATE()) THEN 1 END) AS month_new_users,
+            COUNT(CASE WHEN status = 1 AND update_time &gt;= DATE_SUB(CURDATE(), INTERVAL 30 DAY) THEN 1 END) AS active_users,
+            COUNT(CASE WHEN status = 0 THEN 1 END) AS disabled_users,
+            COUNT(CASE WHEN gender = 1 THEN 1 END) AS male_users,
+            COUNT(CASE WHEN gender = 2 THEN 1 END) AS female_users
+        FROM ums_user
+        WHERE deleted = 0
+    </select>
+</mapper>

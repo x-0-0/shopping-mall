@@ -1,0 +1,13 @@
+target/
+dump.rdb
+uploads/
+*.log
+*.tmp
+
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+.idea/
+.vscode/
+.DS_Store

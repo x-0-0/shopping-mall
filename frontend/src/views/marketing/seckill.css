@@ -1,0 +1,40 @@
+.seckill-manage {
+  padding: 20px;
+}
+
+.search-form {
+  margin-bottom: 20px;
+}
+
+.table-container {
+  .table-header {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .amount-text {
+    color: #f56c6c;
+    font-weight: bold;
+  }
+}
+
+.pagination-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.product-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.seckill-price {
+  color: #f56c6c;
+  font-weight: bold;
+  font-size: 16px;
+}

@@ -1,0 +1,136 @@
+.coupon-page {
+  padding: 20px;
+  padding-bottom: 120px;
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 20px;
+
+    h2 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #303133;
+    }
+  }
+
+  .tabs-container {
+    margin-bottom: 20px;
+  }
+
+  .coupon-content {
+    .coupon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+
+      .coupon-card {
+        display: flex;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 2px solid #f0f0f0;
+        transition: border-color 0.3s;
+
+        &.used, &.expired {
+          opacity: 0.6;
+
+          .coupon-left {
+            background: #f5f7fa;
+
+            .coupon-value, .coupon-condition {
+              color: #c0c4cc;
+            }
+          }
+        }
+
+        .coupon-left {
+          width: 120px;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 20px 10px;
+          border-right: 2px dashed #dcdfe6;
+
+          .coupon-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+          }
+
+          .coupon-condition {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 5px;
+          }
+        }
+
+        .coupon-right {
+          flex: 1;
+          padding: 15px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+
+          .coupon-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #303133;
+          }
+
+          .coupon-date {
+            font-size: 12px;
+            color: #909399;
+          }
+
+          .coupon-desc {
+            font-size: 12px;
+            color: #c0c4cc;
+          }
+
+          .coupon-status {
+            .status-tag {
+              font-size: 12px;
+              padding: 4px 12px;
+              border-radius: 4px;
+
+              &.used {
+                color: #909399;
+                background: #f5f7fa;
+              }
+
+              &.expired {
+                color: #f56c6c;
+                background: #fef0f0;
+              }
+
+              &.available {
+                color: #67c23a;
+                background: #f0f9eb;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px;
+      background: #fff;
+      border-radius: 10px;
+
+      .empty-icon {
+        font-size: 64px;
+        color: #c0c4cc;
+        margin-bottom: 20px;
+      }
+
+      p {
+        font-size: 16px;
+        color: #909399;
+      }
+    }
+  }
+}

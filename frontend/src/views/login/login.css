@@ -1,0 +1,98 @@
+.login-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-box {
+  width: 420px;
+  padding: 40px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.login-box .login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-box .login-header .title {
+  font-size: 28px;
+  color: #303133;
+  margin-bottom: 8px;
+}
+
+.login-box .login-header .subtitle {
+  font-size: 14px;
+  color: #909399;
+}
+
+.login-box .login-header .hint {
+  font-size: 12px;
+  color: #67c23a;
+  margin-top: 8px;
+}
+
+.login-box .login-tabs {
+  margin-bottom: 25px;
+}
+
+.login-box .login-tabs :deep(.el-tabs__header) {
+  margin-bottom: 25px;
+}
+
+.login-box .login-tabs :deep(.el-tabs__nav-wrap::after) {
+  display: none;
+}
+
+.login-box .login-tabs :deep(.el-tab-pane) {
+  padding-top: 10px;
+}
+
+.login-box .captcha-row {
+  display: flex;
+  gap: 10px;
+}
+
+.login-box .captcha-row .sms-btn {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.login-box .form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.login-box .form-options .forgot-password {
+  color: #409eff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.login-box .login-btn {
+  width: 100%;
+  height: 44px;
+  font-size: 16px;
+}
+
+.login-box .agreement-link {
+  color: #409eff;
+}
+
+.login-box .login-footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.login-box .login-footer .switch-tab {
+  color: #409eff;
+  cursor: pointer;
+  font-size: 14px;
+}

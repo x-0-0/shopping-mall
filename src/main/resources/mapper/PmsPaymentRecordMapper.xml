@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.PmsPaymentRecordMapper">
+
+    <resultMap id="PaymentRecordVOMap" type="com.ecommerce.vo.PaymentRecordVO">
+        <id column="id" property="id"/>
+        <result column="pay_no" property="paymentNo"/>
+        <result column="order_id" property="orderId"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="user_id" property="userId"/>
+        <result column="amount" property="payAmount"/>
+        <result column="pay_type" property="payType"/>
+        <result column="status" property="payStatus"/>
+        <result column="third_party_trade_no" property="thirdPartyTradeNo"/>
+        <result column="pay_time" property="payTime"/>
+        <result column="subject" property="subject"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectPaymentRecordPage" resultMap="PaymentRecordVOMap">
+        SELECT p.*
+        FROM pms_payment_record p
+        WHERE p.deleted = 0
+        <if test="query.orderNo != null and query.orderNo != ''">
+            AND p.order_no LIKE CONCAT('%', #{query.orderNo}, '%')
+        </if>
+        <if test="query.payType != null">
+            AND p.pay_type = #{query.payType}
+        </if>
+        <if test="query.payStatus != null">
+            AND p.status = #{query.payStatus}
+        </if>
+        <if test="query.startTime != null">
+            AND p.create_time >= #{query.startTime}
+        </if>
+        <if test="query.endTime != null">
+            AND p.create_time &lt;= #{query.endTime}
+        </if>
+        ORDER BY p.create_time DESC
+    </select>
+
+    <select id="selectDailyReconciliation" resultType="com.ecommerce.vo.ReconciliationVO">
+        SELECT
+            DATE(pay_time) AS date,
+            COUNT(*) AS payment_count,
+            COALESCE(SUM(pay_amount), 0) AS payment_amount
+        FROM pms_payment_record
+        WHERE pay_status = 2
+          AND deleted = 0
+          <if test="date != null">
+              AND DATE(pay_time) = #{date}
+          </if>
+        GROUP BY DATE(pay_time)
+    </select>
+
+    <select id="selectSuccessCountByDate" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM pms_payment_record
+        WHERE pay_status = 2
+          AND deleted = 0
+          AND DATE(pay_time) = #{date}
+          <if test="payType != null">
+              AND pay_type = #{payType}
+          </if>
+    </select>
+
+    <select id="selectSuccessAmountByDate" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(pay_amount), 0)
+        FROM pms_payment_record
+        WHERE pay_status = 2
+          AND deleted = 0
+          AND DATE(pay_time) = #{date}
+          <if test="payType != null">
+              AND pay_type = #{payType}
+          </if>
+    </select>
+
+</mapper>

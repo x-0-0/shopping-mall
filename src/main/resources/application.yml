@@ -1,0 +1,145 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: b2c-mall-admin
+  profiles:
+    active: dev
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+  servlet:
+    encoding:
+      enabled: true
+      charset: UTF-8
+      force: true
+
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/dbname?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:username}
+    password: ${DB_PASSWORD:password}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      auto-commit: true
+      idle-timeout: 300000
+      pool-name: MallHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 10000
+      leak-detection-threshold: 10000
+      connection-test-query: SELECT 1
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 50
+          max-wait: 1000ms
+          max-idle: 20
+          min-idle: 5
+        shutdown-timeout: 100ms
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000
+      key-prefix: 'mall:cache:'
+      use-key-prefix: true
+      cache-null-values: true
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.ecommerce.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+pagehelper:
+  helper-dialect: mysql
+  support-methods-arguments: true
+  params: count=countSql
+  reasonable: true
+
+jwt:
+  secret: b2c-mall-admin-secret-key-2024-very-long-secret-key-that-has-at-least-64-characters-for-hs512
+  expiration: 86400000
+  header: Authorization
+  prefix: Bearer
+
+mall:
+  redis:
+    prefix:
+      user-token: 'mall:user:token:'
+      admin-token: 'mall:admin:token:'
+      admin-perms: 'mall:admin:perms:'
+      admin-menus: 'mall:admin:menus:'
+      sms-code: 'mall:sms:code:'
+      captcha: 'mall:captcha:'
+      product-detail: 'mall:product:detail:'
+      category-tree: 'mall:category:tree'
+      cart: 'mall:cart:'
+      order-token: 'mall:order:token:'
+      seckill-stock: 'mall:seckill:stock:'
+      seckill-product: 'mall:seckill:product:'
+      coupon-user: 'mall:coupon:user:'
+      lock: 'mall:lock:'
+      bloom-filter: 'mall:bloom:product'
+      operation-log-count: 'mall:operation:log:count:'
+  cache:
+    product-expire: 3600
+    category-expire: 86400
+    cart-expire: 86400
+    admin-perms-expire: 3600
+    admin-menus-expire: 3600
+  order:
+    pay-timeout: 1800
+  seckill:
+    stock-lock-time: 300
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,beans,env,loggers,threaddump,heapdump
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+    metrics:
+      enabled: true
+    threaddump:
+      enabled: true
+    heapdump:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}

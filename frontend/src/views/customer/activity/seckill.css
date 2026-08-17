@@ -1,0 +1,222 @@
+.seckill-page {
+  .seckill-header {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+
+    .header-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #fff;
+
+      h1 {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .countdown {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        .countdown-label {
+          font-size: 16px;
+        }
+
+        .countdown-box {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+
+          .time-item {
+            width: 45px;
+            height: 45px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+          }
+
+          .time-separator {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 5px;
+          }
+        }
+      }
+    }
+  }
+
+  .seckill-content {
+    padding: 20px;
+    padding-bottom: 100px;
+
+    .seckill-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+
+      .seckill-item {
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+
+        .item-image-wrapper {
+          position: relative;
+
+          .item-image {
+            width: 100%;
+            height: 150px;
+          }
+
+          .seckill-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 12px;
+            color: #fff;
+            background: #ff6b6b;
+            padding: 4px 12px;
+            border-radius: 4px;
+          }
+        }
+
+        .item-info {
+          padding: 15px;
+
+          .item-name {
+            font-size: 14px;
+            color: #303133;
+            margin-bottom: 8px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+
+            &:hover {
+              color: #667eea;
+            }
+          }
+
+          .item-spec {
+            font-size: 12px;
+            color: #909399;
+            margin-bottom: 10px;
+          }
+
+          .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 10px;
+
+            .seckill-price {
+              font-size: 20px;
+              font-weight: bold;
+              color: #ff6b6b;
+            }
+
+            .original-price {
+              font-size: 12px;
+              color: #c0c4cc;
+              text-decoration: line-through;
+            }
+
+            .discount {
+              font-size: 12px;
+              color: #fff;
+              background: #ff6b6b;
+              padding: 2px 6px;
+              border-radius: 4px;
+            }
+          }
+
+          .stock-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+
+            .stock-label {
+              font-size: 12px;
+              color: #909399;
+            }
+
+            .stock-count {
+              font-size: 12px;
+              color: #ff6b6b;
+              font-weight: bold;
+            }
+
+            .stock-progress {
+              flex: 1;
+              height: 6px;
+              background: #f0f0f0;
+              border-radius: 3px;
+              overflow: hidden;
+
+              .progress-bar {
+                height: 100%;
+                background: linear-gradient(90deg, #ff6b6b 0%, #ee5a24 100%);
+                border-radius: 3px;
+                transition: width 0.3s;
+              }
+            }
+          }
+
+          .el-button {
+            width: 100%;
+            background: #ff6b6b;
+            border-color: #ff6b6b;
+
+            &:hover {
+              background: #ee5a24;
+              border-color: #ee5a24;
+            }
+
+            &:disabled {
+              background: #c0c4cc;
+              border-color: #c0c4cc;
+            }
+          }
+        }
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px;
+      background: #fff;
+      border-radius: 10px;
+
+      .empty-icon {
+        font-size: 64px;
+        color: #c0c4cc;
+        margin-bottom: 20px;
+      }
+
+      p {
+        font-size: 16px;
+        color: #909399;
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+.order-pay {
+  padding: 20px;
+
+  .pay-container {
+    max-width: 500px;
+    margin: 0 auto;
+
+    .pay-header {
+      text-align: center;
+      margin-bottom: 30px;
+
+      h2 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #303133;
+        margin-bottom: 15px;
+      }
+
+      .countdown {
+        font-size: 14px;
+        color: #606266;
+        padding: 8px 16px;
+        background: #f5f7fa;
+        border-radius: 20px;
+
+        &.warning {
+          color: #f56c6c;
+          background: #fef0f0;
+        }
+      }
+    }
+
+    .order-info {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #f0f0f0;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .label {
+          font-size: 16px;
+          color: #606266;
+        }
+
+        .value {
+          font-size: 16px;
+          color: #303133;
+
+          &.amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f56c6c;
+          }
+        }
+      }
+    }
+
+    .payment-methods {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 30px;
+
+      h3 {
+        font-size: 16px;
+        font-weight: bold;
+        color: #303133;
+        margin-bottom: 20px;
+      }
+
+      .payment-card {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 20px;
+        border: 2px solid #f0f0f0;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        &.active {
+          border-color: #667eea;
+          background: #f8f9ff;
+        }
+
+        .payment-icon {
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 28px;
+
+          &.wechat {
+            background: #67c23a;
+            color: #fff;
+          }
+
+          &.alipay {
+            background: #1677ff;
+            color: #fff;
+          }
+        }
+
+        .payment-info {
+          flex: 1;
+
+          .payment-name {
+            display: block;
+            font-size: 16px;
+            font-weight: bold;
+            color: #303133;
+            margin-bottom: 5px;
+          }
+
+          .payment-desc {
+            font-size: 12px;
+            color: #909399;
+          }
+        }
+      }
+    }
+
+    .pay-button-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      .el-button {
+        width: 100%;
+        height: 50px;
+        font-size: 18px;
+      }
+
+      .el-button--text {
+        color: #606266;
+        font-size: 16px;
+      }
+    }
+  }
+
+  .result-container {
+    max-width: 400px;
+    margin: 80px auto;
+    text-align: center;
+
+    .result-icon {
+      margin-bottom: 20px;
+
+      &.success {
+        color: #67c23a;
+      }
+
+      &.failed {
+        color: #f56c6c;
+      }
+    }
+
+    .result-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #303133;
+      margin-bottom: 10px;
+    }
+
+    .result-desc {
+      font-size: 16px;
+      color: #909399;
+      margin-bottom: 30px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      .el-button {
+        width: 100%;
+        height: 48px;
+        font-size: 16px;
+      }
+    }
+  }
+}

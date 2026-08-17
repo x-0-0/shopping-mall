@@ -1,0 +1,19 @@
+.spec-page {
+  padding: 20px;
+}
+
+.search-form {
+  margin-bottom: 20px;
+}
+
+.table-container {
+  .table-header {
+    margin-bottom: 20px;
+  }
+}
+
+.pagination-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}

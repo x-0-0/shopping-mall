@@ -1,0 +1,13 @@
+.system-config {
+  padding: 20px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.footer-actions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}

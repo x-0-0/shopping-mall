@@ -1,0 +1,321 @@
+.order-detail {
+  padding: 20px;
+  padding-bottom: 120px;
+
+  .detail-container {
+    max-width: 800px;
+    margin: 0 auto;
+
+    .order-status-section {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+
+      .status-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+
+        .status-text {
+          font-size: 20px;
+          font-weight: bold;
+
+          &.pending {
+            color: #f56c6c;
+          }
+
+          &.processing {
+            color: #e6a23c;
+          }
+
+          &.shipping {
+            color: #409eff;
+          }
+
+          &.pending-review {
+            color: #67c23a;
+          }
+
+          &.completed {
+            color: #67c23a;
+          }
+
+          &.cancelled {
+            color: #c0c4cc;
+          }
+
+          &.after-sale {
+            color: #f56c6c;
+          }
+        }
+
+        .order-no {
+          font-size: 14px;
+          color: #909399;
+        }
+      }
+
+      .status-timeline {
+        display: flex;
+        justify-content: space-between;
+
+        .timeline-item {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+
+          .timeline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #dcdfe6;
+            margin-bottom: 10px;
+
+            &.active {
+              background: #667eea;
+            }
+          }
+
+          .timeline-content {
+            text-align: center;
+
+            .timeline-title {
+              font-size: 14px;
+              color: #606266;
+              margin-bottom: 5px;
+            }
+
+            .timeline-time {
+              font-size: 12px;
+              color: #909399;
+            }
+          }
+        }
+      }
+    }
+
+    .address-section, .product-section, .logistics-section, .payment-section, .after-sale-section, .remark-section {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #303133;
+
+        .icon {
+          font-size: 18px;
+          color: #667eea;
+        }
+      }
+    }
+
+    .address-section {
+      .address-info {
+        .address-top {
+          display: flex;
+          gap: 15px;
+          margin-bottom: 10px;
+
+          .name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #303133;
+          }
+
+          .phone {
+            font-size: 14px;
+            color: #606266;
+          }
+        }
+
+        .address-detail {
+          font-size: 14px;
+          color: #606266;
+          line-height: 1.5;
+        }
+      }
+    }
+
+    .product-section {
+      .product-list {
+        .product-item {
+          display: flex;
+          gap: 15px;
+          padding: 10px 0;
+          border-bottom: 1px solid #f0f0f0;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          .product-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            cursor: pointer;
+          }
+
+          .product-info {
+            flex: 1;
+
+            .product-name {
+              font-size: 16px;
+              color: #303133;
+              cursor: pointer;
+              margin-bottom: 8px;
+            }
+
+            .product-spec {
+              font-size: 14px;
+              color: #909399;
+              margin-bottom: 10px;
+            }
+
+            .product-bottom {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+
+              .product-price {
+                font-size: 18px;
+                font-weight: bold;
+                color: #f56c6c;
+              }
+
+              .product-quantity {
+                font-size: 14px;
+                color: #909399;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .logistics-section {
+      .logistics-info {
+        .logistics-top {
+          display: flex;
+          gap: 20px;
+          margin-bottom: 20px;
+          font-size: 14px;
+          color: #606266;
+
+          .logistics-name {
+            font-weight: bold;
+          }
+        }
+
+        .logistics-timeline {
+          .log-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+
+            .log-dot {
+              width: 8px;
+              height: 8px;
+              border-radius: 50%;
+              background: #dcdfe6;
+              margin-top: 6px;
+
+              &.active {
+                background: #667eea;
+              }
+            }
+
+            .log-content {
+              .log-text {
+                font-size: 14px;
+                color: #303133;
+                margin-bottom: 5px;
+              }
+
+              .log-time {
+                font-size: 12px;
+                color: #909399;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .payment-section {
+      .payment-info {
+        .info-row {
+          display: flex;
+          justify-content: space-between;
+          padding: 10px 0;
+          font-size: 14px;
+          color: #606266;
+        }
+      }
+    }
+
+    .after-sale-section {
+      .after-sale-info {
+        .after-sale-status {
+          font-size: 18px;
+          font-weight: bold;
+          margin-bottom: 15px;
+
+          &.pending {
+            color: #e6a23c;
+          }
+
+          &.approved {
+            color: #67c23a;
+          }
+
+          &.rejected {
+            color: #f56c6c;
+          }
+
+          &.refunded {
+            color: #67c23a;
+          }
+        }
+
+        .after-sale-detail {
+          p {
+            font-size: 14px;
+            color: #606266;
+            margin-bottom: 8px;
+          }
+        }
+      }
+    }
+
+    .remark-section {
+      .remark-text {
+        font-size: 14px;
+        color: #606266;
+        line-height: 1.5;
+      }
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 15px;
+
+      .el-button {
+        flex: 1;
+        height: 48px;
+      }
+    }
+  }
+}

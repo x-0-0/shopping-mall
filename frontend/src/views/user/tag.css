@@ -1,0 +1,90 @@
+.tag-manage {
+  padding: 20px;
+}
+
+.search-form {
+  margin-bottom: 20px;
+}
+
+.table-container {
+  margin-bottom: 20px;
+
+  .table-header {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .color-dot {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid #eee;
+  }
+}
+
+.pagination-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tag-stat-card {
+  .card-header {
+    margin-bottom: 20px;
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #303133;
+    }
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #fff 100%);
+    border-radius: 8px;
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+      margin-right: 15px;
+    }
+
+    .stat-info {
+      .stat-value {
+        font-size: 24px;
+        font-weight: bold;
+        color: #303133;
+        margin-bottom: 2px;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: #909399;
+      }
+    }
+  }
+
+  .tag-cloud {
+    margin-top: 30px;
+
+    .cloud-container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 20px;
+      background: #f5f7fa;
+      border-radius: 8px;
+    }
+  }
+}

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.PmsProductSpuMapper">
+
+    <resultMap id="SpuListVOMap" type="com.ecommerce.vo.SpuListVO">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="category_name" property="categoryName"/>
+        <result column="brand_id" property="brandId"/>
+        <result column="main_image" property="mainImage"/>
+        <result column="description" property="description"/>
+        <result column="min_price" property="minPrice"/>
+        <result column="max_price" property="maxPrice"/>
+        <result column="total_stock" property="totalStock"/>
+        <result column="sale_count" property="saleCount"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectSpuList" resultMap="SpuListVOMap">
+        SELECT
+            s.id,
+            s.name,
+            s.category_id,
+            c.name AS category_name,
+            s.brand_id,
+            s.main_image,
+            s.description,
+            MIN(k.price) AS min_price,
+            MAX(k.price) AS max_price,
+            SUM(k.stock) AS total_stock,
+            s.sale_count,
+            s.view_count,
+            s.status,
+            s.create_time,
+            s.update_time
+        FROM pms_product_spu s
+        LEFT JOIN pms_category c ON s.category_id = c.id
+        LEFT JOIN pms_product_sku k ON s.id = k.spu_id AND k.deleted = 0
+        <where>
+            s.deleted = 0
+            <if test="query.keyword != null and query.keyword != ''">
+                AND s.name LIKE CONCAT('%', #{query.keyword}, '%')
+            </if>
+            <if test="query.categoryId != null">
+                AND s.category_id = #{query.categoryId}
+            </if>
+            <if test="query.status != null">
+                AND s.status = #{query.status}
+            </if>
+            <if test="query.brand != null and query.brand != ''">
+                AND s.brand LIKE CONCAT('%', #{query.brand}, '%')
+            </if>
+        </where>
+        GROUP BY s.id
+        ORDER BY s.create_time DESC
+    </select>
+
+    <select id="selectOnSaleSpuList" resultMap="SpuListVOMap">
+        SELECT
+            s.id,
+            s.name,
+            s.category_id,
+            c.name AS category_name,
+            s.brand_id,
+            s.main_image,
+            s.description,
+            MIN(k.price) AS min_price,
+            MAX(k.price) AS max_price,
+            SUM(k.stock) AS total_stock,
+            s.sale_count,
+            s.view_count,
+            s.status,
+            s.create_time,
+            s.update_time
+        FROM pms_product_spu s
+        LEFT JOIN pms_category c ON s.category_id = c.id
+        LEFT JOIN pms_product_sku k ON s.id = k.spu_id AND k.deleted = 0
+        <where>
+            s.deleted = 0
+            AND s.status = 1
+            <if test="query.keyword != null and query.keyword != ''">
+                AND s.name LIKE CONCAT('%', #{query.keyword}, '%')
+            </if>
+            <if test="query.categoryId != null">
+                AND s.category_id = #{query.categoryId}
+            </if>
+            <if test="query.brand != null and query.brand != ''">
+                AND s.brand LIKE CONCAT('%', #{query.brand}, '%')
+            </if>
+            <if test="query.minPrice != null">
+                AND k.price >= #{query.minPrice}
+            </if>
+            <if test="query.maxPrice != null">
+                AND k.price &lt;= #{query.maxPrice}
+            </if>
+        </where>
+        GROUP BY s.id
+        <choose>
+            <when test="query.sortField == 'price' and query.sortOrder == 'asc'">
+                ORDER BY min_price ASC
+            </when>
+            <when test="query.sortField == 'price' and query.sortOrder == 'desc'">
+                ORDER BY min_price DESC
+            </when>
+            <when test="query.sortField == 'sale'">
+                ORDER BY s.sale_count DESC
+            </when>
+            <when test="query.sortField == 'new'">
+                ORDER BY s.create_time DESC
+            </when>
+            <otherwise>
+                ORDER BY s.sale_count DESC, s.create_time DESC
+            </otherwise>
+        </choose>
+    </select>
+
+    <select id="selectAllSpuIds" resultType="java.lang.Long">
+        SELECT id FROM pms_product_spu WHERE deleted = 0 AND status = 1
+    </select>
+
+</mapper>

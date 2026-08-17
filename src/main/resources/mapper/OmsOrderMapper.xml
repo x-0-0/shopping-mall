@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ecommerce.mapper.OmsOrderMapper">
+
+    <resultMap id="OrderListVOMap" type="com.ecommerce.vo.OrderListVO">
+        <id column="id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="status" property="status"/>
+        <result column="pay_amount" property="payAmount"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="create_time" property="createTime"/>
+        <collection property="items" ofType="com.ecommerce.vo.OrderItemVO" resultMap="OrderItemVOMap"/>
+    </resultMap>
+
+    <resultMap id="OrderItemVOMap" type="com.ecommerce.vo.OrderItemVO">
+        <id column="item_id" property="id"/>
+        <result column="sku_id" property="skuId"/>
+        <result column="spu_id" property="spuId"/>
+        <result column="sku_name" property="skuName"/>
+        <result column="sku_pic" property="skuPic"/>
+        <result column="spec_values" property="skuSpec"/>
+        <result column="price" property="price"/>
+        <result column="quantity" property="quantity"/>
+        <result column="item_total_amount" property="totalAmount"/>
+    </resultMap>
+
+    <resultMap id="OrderDetailVOMap" type="com.ecommerce.vo.OrderDetailVO">
+        <id column="id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="user_id" property="userId"/>
+        <result column="status" property="status"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="freight_amount" property="freightAmount"/>
+        <result column="discount_amount" property="discountAmount"/>
+        <result column="pay_amount" property="payAmount"/>
+        <result column="pay_type" property="payType"/>
+        <result column="pay_time" property="payTime"/>
+        <result column="receiver_name" property="receiverName"/>
+        <result column="receiver_phone" property="receiverPhone"/>
+        <result column="receiver_address" property="receiverAddress"/>
+        <result column="delivery_company" property="deliveryCompany"/>
+        <result column="delivery_no" property="deliveryNo"/>
+        <result column="delivery_time" property="deliveryTime"/>
+        <result column="receive_time" property="receiveTime"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <collection property="orderItems" ofType="com.ecommerce.vo.OrderItemVO" resultMap="OrderItemVOMap"/>
+    </resultMap>
+
+    <select id="selectUserOrderPage" resultMap="OrderListVOMap">
+        SELECT 
+            o.id, 
+            o.order_no, 
+            o.status, 
+            o.pay_amount, 
+            o.total_amount,
+            o.create_time,
+            oi.id AS item_id,
+            oi.sku_id,
+            oi.spu_id,
+            oi.product_name AS sku_name,
+            oi.product_image AS sku_pic,
+            oi.spec_values,
+            oi.price,
+            oi.quantity,
+            oi.total_amount AS item_total_amount
+        FROM oms_order o
+        LEFT JOIN oms_order_item oi ON o.id = oi.order_id
+        WHERE o.user_id = #{userId} AND o.deleted = 0
+        <if test="status != null">
+            AND o.status = #{status}
+        </if>
+        ORDER BY o.create_time DESC
+    </select>
+
+    <select id="selectAdminOrderPage" resultMap="OrderDetailVOMap">
+        SELECT 
+            o.id,
+            o.order_no,
+            o.user_id,
+            o.status,
+            o.total_amount,
+            o.freight_amount,
+            o.discount_amount,
+            o.pay_amount,
+            o.pay_type,
+            o.pay_time,
+            o.receiver_name,
+            o.receiver_phone,
+            o.receiver_address,
+            o.delivery_company,
+            o.delivery_no,
+            o.delivery_time,
+            o.receive_time,
+            o.remark,
+            o.create_time,
+            oi.id AS item_id,
+            oi.sku_id,
+            oi.spu_id,
+            oi.product_name AS sku_name,
+            oi.product_image AS sku_pic,
+            oi.spec_values,
+            oi.price,
+            oi.quantity,
+            oi.total_amount AS item_total_amount
+        FROM oms_order o
+        LEFT JOIN oms_order_item oi ON o.id = oi.order_id
+        WHERE o.deleted = 0
+        <if test="query.orderNo != null and query.orderNo != ''">
+            AND o.order_no LIKE CONCAT('%', #{query.orderNo}, '%')
+        </if>
+        <if test="query.status != null">
+            AND o.status = #{query.status}
+        </if>
+        <if test="query.keyword != null and query.keyword != ''">
+            AND (o.order_no LIKE CONCAT('%', #{query.keyword}, '%')
+              OR o.receiver_name LIKE CONCAT('%', #{query.keyword}, '%')
+              OR o.receiver_phone LIKE CONCAT('%', #{query.keyword}, '%'))
+        </if>
+        <if test="query.receiverName != null and query.receiverName != ''">
+            AND o.receiver_name LIKE CONCAT('%', #{query.receiverName}, '%')
+        </if>
+        <if test="query.receiverPhone != null and query.receiverPhone != ''">
+            AND o.receiver_phone LIKE CONCAT('%', #{query.receiverPhone}, '%')
+        </if>
+        <if test="query.payType != null">
+            AND o.pay_type = #{query.payType}
+        </if>
+        <if test="query.startDate != null and query.startDate != ''">
+            AND o.create_time >= #{query.startDate}
+        </if>
+        <if test="query.endDate != null and query.endDate != ''">
+            AND o.create_time &lt;= #{query.endDate}
+        </if>
+        <if test="query.startTime != null">
+            AND o.create_time >= #{query.startTime}
+        </if>
+        <if test="query.endTime != null">
+            AND o.create_time &lt;= #{query.endTime}
+        </if>
+        ORDER BY o.create_time DESC
+    </select>
+
+    <select id="selectOrderDetailById" resultMap="OrderDetailVOMap">
+        SELECT 
+            o.id,
+            o.order_no,
+            o.user_id,
+            o.status,
+            o.total_amount,
+            o.freight_amount,
+            o.discount_amount,
+            o.pay_amount,
+            o.pay_type,
+            o.pay_time,
+            o.receiver_name,
+            o.receiver_phone,
+            o.receiver_address,
+            o.delivery_company,
+            o.delivery_no,
+            o.delivery_time,
+            o.receive_time,
+            o.remark,
+            o.create_time,
+            oi.id AS item_id,
+            oi.sku_id,
+            oi.spu_id,
+            oi.product_name AS sku_name,
+            oi.product_image AS sku_pic,
+            oi.spec_values,
+            oi.price,
+            oi.quantity,
+            oi.total_amount AS item_total_amount
+        FROM oms_order o
+        LEFT JOIN oms_order_item oi ON o.id = oi.order_id
+        WHERE o.id = #{id} AND o.deleted = 0
+    </select>
+
+</mapper>

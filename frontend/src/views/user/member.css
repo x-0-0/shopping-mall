@@ -1,0 +1,44 @@
+.member-manage {
+  padding: 20px;
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #303133;
+    }
+  }
+
+  .points-card, .points-history-card, .points-adjust-card {
+    margin-top: 20px;
+  }
+}
+
+.search-form {
+  margin-bottom: 20px;
+}
+
+.pagination-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rule-form, .adjust-form {
+  padding: 20px 0;
+}
+
+.points-increase {
+  color: #67c23a;
+  font-weight: bold;
+}
+
+.points-decrease {
+  color: #f56c6c;
+  font-weight: bold;
+}
